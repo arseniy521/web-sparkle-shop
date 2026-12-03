@@ -635,6 +635,58 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nius.cz/rehydratace-praha/"/>
   </url>
 
+  <!-- Iron IV Drip Prague - Czech -->
+  <url>
+    <loc>https://www.nius.cz/infuze-zeleza-praha/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nius.cz/en/iron-iv-drip-prague/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.nius.cz/ru/kapelnitsa-s-zhelezom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.nius.cz/uk/krapelnytsia-iz-zalizom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+  </url>
+
+  <!-- Iron IV Drip Prague - English -->
+  <url>
+    <loc>https://www.nius.cz/en/iron-iv-drip-prague/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nius.cz/en/iron-iv-drip-prague/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.nius.cz/ru/kapelnitsa-s-zhelezom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.nius.cz/uk/krapelnytsia-iz-zalizom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+  </url>
+
+  <!-- Iron IV Drip Prague - Russian -->
+  <url>
+    <loc>https://www.nius.cz/ru/kapelnitsa-s-zhelezom-praga/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nius.cz/en/iron-iv-drip-prague/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.nius.cz/ru/kapelnitsa-s-zhelezom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.nius.cz/uk/krapelnytsia-iz-zalizom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+  </url>
+
+  <!-- Iron IV Drip Prague - Ukrainian -->
+  <url>
+    <loc>https://www.nius.cz/uk/krapelnytsia-iz-zalizom-praga/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nius.cz/en/iron-iv-drip-prague/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.nius.cz/ru/kapelnitsa-s-zhelezom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.nius.cz/uk/krapelnytsia-iz-zalizom-praga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nius.cz/infuze-zeleza-praha/"/>
+  </url>
+
   <!-- Privacy Policy - Czech (the same page for every language prefix) -->
   <url>
     <loc>https://www.nius.cz/privacy/</loc>

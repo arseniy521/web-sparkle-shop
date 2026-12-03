@@ -10,6 +10,7 @@ export type TemplateId =
   | 'PrivacyPolicy'
   | 'IvDripTherapy'
   | 'HydrationIvDrip'
+  | 'IronInfusion'
   | 'IvDripHotel'
   | 'WomensDayGift'
   | 'BirthdayGift'

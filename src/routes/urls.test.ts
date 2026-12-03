@@ -66,8 +66,8 @@ describe('route addresses', () => {
     expect(switcherTargets(null)).toEqual({ cs: '/', en: '/en/', ru: '/ru/', uk: '/uk/' });
   });
 
-  it('sitemap lists exactly the 47 indexable self-canonical pages with page hreflang', () => {
-    expect(sitemapEntries()).toHaveLength(47);
+  it('sitemap lists exactly the 51 indexable self-canonical pages with page hreflang', () => {
+    expect(sitemapEntries()).toHaveLength(51);
     expect(sitemapEntries().some((e) => e.loc.endsWith('/ru/privacy/'))).toBe(false);
   });
 

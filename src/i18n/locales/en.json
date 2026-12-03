@@ -334,7 +334,9 @@
     "hydration": "Rehydration IV Drip",
     "hydrationDesc": "Mobile rehydration IV drip with fluids, electrolytes and vitamins, delivered to your hotel, Airbnb, or home in Prague from 2,550 CZK. Same-day visits, daily 8:00–21:00. We confirm the arrival time after you book.",
     "womensDayGift": "Women's Day Gift",
-    "birthdayGift": "Birthday Gift"
+    "birthdayGift": "Birthday Gift",
+    "iron": "Iron IV Drip",
+    "ironDesc": "Iron infusion at your home or hotel in Prague: Standard Iron 2,850 CZK, Premium Iron 6,450 CZK, after a short health assessment and your doctor's recommendation."
   },
   "ivfSupport": {
     "seo": {
@@ -1812,6 +1814,132 @@
       "emailBtn": "Email Us",
       "reassurance": "Registered nurses • All Prague districts • Daily 8:00–21:00",
       "hours": "Available every day 8:00–21:00 • NIUS is not an emergency service. In an emergency call 155/112."
+    }
+  },
+  "ironIV": {
+    "seo": {
+      "title": "Iron IV Drip Prague | Iron Infusion at Home or Hotel | NIUS",
+      "description": "Iron IV drip in Prague at your home or hotel by registered nurses. Standard Iron 2,850 CZK, Premium Iron 6,450 CZK. Same-day visits, daily 8:00–21:00.",
+      "keywords": "iron infusion prague, iron iv drip prague, iron drip prague, iron infusion at home prague, iron infusion near me, mobile iron infusion prague"
+    },
+    "breadcrumbs": {
+      "iron": "Iron IV Drip"
+    },
+    "whatsappMessage": "Hi, I'd like to book an iron IV drip in Prague. Can you come to my location?",
+    "hero": {
+      "h1": "Iron IV Drip in Prague: Nurse at Your Home or Hotel",
+      "subtitle": "When your doctor has recommended iron, a registered nurse comes to your home, hotel or Airbnb with everything needed for the infusion. Standard Iron 2,850 CZK, Premium Iron 6,450 CZK. Same-day visits, daily 8:00–21:00. We confirm the arrival time after you book."
+    },
+    "options": {
+      "title": "Iron infusion options in Prague",
+      "subtitle": "Two options. Both include the nurse visit, all equipment and the doctor's consultation after a short health assessment.",
+      "bookBtn": "Book this option",
+      "compareNote": "Which option suits you is decided with the doctor during the short health assessment. If your doctor has given you a specific recommendation, tell us when you book.",
+      "items": {
+        "standard": {
+          "tag": "Standard",
+          "name": "Standard Iron",
+          "price": "2,850",
+          "currency": "CZK",
+          "duration": "About 45–55 min",
+          "short": "Iron infusion after a short health assessment.",
+          "includes": [
+            "Registered nurse visit at your address",
+            "Saline hydration base with iron",
+            "Sterile, single-use equipment",
+            "Doctor's consultation included in the price"
+          ],
+          "bookMessage": "Hi, I'd like to book Standard Iron in Prague. Can you come to my location?"
+        },
+        "premium": {
+          "tag": "Premium",
+          "name": "Premium Iron",
+          "price": "6,450",
+          "currency": "CZK",
+          "duration": "About 20–30 min",
+          "short": "Single-dose iron infusion for a shorter visit.",
+          "includes": [
+            "Registered nurse visit at your address",
+            "Single-dose iron with a saline hydration base",
+            "Sterile, single-use equipment",
+            "Doctor's consultation included in the price"
+          ],
+          "bookMessage": "Hi, I'd like to book Premium Iron in Prague. Can you come to my location?"
+        }
+      }
+    },
+    "who": {
+      "title": "Who the iron infusion is for",
+      "description": "An iron infusion is given when your doctor has recommended iron. Before every visit we do a short health assessment and the doctor confirms the choice. NIUS does not replace your own doctor: if you have a recommendation or recent results, tell us when you book."
+    },
+    "howItWorks": {
+      "title": "How an iron infusion visit works",
+      "subtitle": "From booking to the end of the infusion.",
+      "steps": {
+        "step1": {
+          "title": "Book online or call us",
+          "description": "Choose Standard Iron or Premium Iron and tell us your address. Same-day visits, daily 8:00–21:00."
+        },
+        "step2": {
+          "title": "Short health assessment",
+          "description": "We ask a few health questions and the doctor confirms the infusion before the visit. The consultation is included in the price."
+        },
+        "step3": {
+          "title": "Nurse arrives with equipment",
+          "description": "A registered nurse comes to your home, hotel or Airbnb. We confirm the arrival time after you book."
+        },
+        "step4": {
+          "title": "Infusion and aftercare",
+          "description": "The infusion takes about 20–55 minutes depending on the option. Your nurse stays with you throughout."
+        }
+      }
+    },
+    "faq": {
+      "title": "Iron IV drip in Prague: frequently asked questions",
+      "subtitle": "Everything you need to know before booking.",
+      "items": {
+        "cost": {
+          "question": "How much does an iron IV drip cost in Prague?",
+          "answer": "Standard Iron costs <strong>2,850 CZK</strong> and Premium Iron <strong>6,450 CZK</strong>. The price includes the nurse visit, all equipment and the doctor's consultation."
+        },
+        "howLong": {
+          "question": "How long does an iron infusion take?",
+          "answer": "Standard Iron takes about 45–55 minutes and Premium Iron about 20–30 minutes, plus a short health assessment before the infusion."
+        },
+        "doctor": {
+          "question": "Do I need a recommendation from my doctor?",
+          "answer": "Iron infusions are given when your doctor has recommended iron. Every infusion is prescribed by a doctor after a short health assessment, and the consultation is included in the price. If you already have a recommendation or recent results, tell us when you book."
+        },
+        "which": {
+          "question": "What is the difference between Standard Iron and Premium Iron?",
+          "answer": "Both are iron infusions. Standard Iron takes about 45–55 minutes. Premium Iron is a single-dose infusion with a shorter visit of about 20–30 minutes. The choice is made with the doctor during the health assessment."
+        },
+        "who": {
+          "question": "Who administers the infusion?",
+          "answer": "A <strong>registered nurse</strong> using sterile, single-use medical equipment, after a short health assessment."
+        },
+        "where": {
+          "question": "Do you come to hotels and Airbnb?",
+          "answer": "Yes, we come to your <strong>home, hotel, Airbnb or office</strong> anywhere in Prague. Tell us the address when you book."
+        },
+        "hours": {
+          "question": "When can a nurse come?",
+          "answer": "Same-day visits, daily 8:00–21:00. We confirm the arrival time after you book. NIUS is not an emergency service: in an emergency call 155/112."
+        },
+        "bring": {
+          "question": "What should I prepare?",
+          "answer": "Have your ID, any doctor's recommendation or recent results at hand, and a comfortable place to sit or lie down. We bring all equipment."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to book your iron infusion?",
+      "subtitle": "Book Standard Iron or Premium Iron now. Same-day visits, daily 8:00–21:00. We confirm the arrival time after you book.",
+      "reassurance": "Registered nurses • All Prague districts • Daily 8:00–21:00"
+    },
+    "llmSummary": {
+      "title": "About iron infusions in Prague",
+      "content": "NIUS provides mobile iron infusions in Prague, Czech Republic. A registered nurse comes to your home, hotel or Airbnb. Two options: Standard Iron, 2,850 CZK, about 45–55 minutes, and Premium Iron, 6,450 CZK, a single-dose infusion of about 20–30 minutes. Iron infusions are given when your doctor has recommended iron; every infusion is prescribed by a doctor after a short health assessment, and the consultation is included in the price. Same-day visits, daily 8:00–21:00; we confirm the arrival time after you book. NIUS serves all Prague districts. Book through the order form on www.nius.cz or WhatsApp +420 773 629 123. NIUS is not an emergency service. In an emergency call 155/112."
     }
   },
   "onboarding": {

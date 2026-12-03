@@ -7,6 +7,7 @@ import DisabledCare from '@/templates/DisabledCare.astro';
 import Home from '@/templates/Home.astro';
 import HydrationIvDrip from '@/templates/HydrationIvDrip.astro';
 import IvDripHotel from '@/templates/IvDripHotel.astro';
+import IronInfusion from '@/templates/IronInfusion.astro';
 import IvDripTherapy from '@/templates/IvDripTherapy.astro';
 import IvfSupport from '@/templates/IvfSupport.astro';
 import PostSurgeryCare from '@/templates/PostSurgeryCare.astro';
@@ -23,6 +24,7 @@ export const templates: Partial<Record<TemplateId, AstroComponentFactory>> = {
   DisabledCare,
   Home,
   HydrationIvDrip,
+  IronInfusion,
   IvDripHotel,
   IvDripTherapy,
   IvfSupport,

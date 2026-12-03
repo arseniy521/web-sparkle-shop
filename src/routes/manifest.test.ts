@@ -4,14 +4,14 @@ import { pages, redirects } from './manifest.ts';
 import { allPageEntries, isIndexable, isSelfCanonical, pageUrl } from './urls.ts';
 
 describe('route manifest', () => {
-  it('has 62 pages', () => expect(allPageEntries()).toHaveLength(62));
+  it('has 66 pages', () => expect(allPageEntries()).toHaveLength(66));
 
-  it('has 47 indexable self-canonical pages', () =>
+  it('has 51 indexable self-canonical pages', () =>
     expect(
       allPageEntries().filter(
         (e) => isIndexable(e.route, e.lang) && isSelfCanonical(e.route, e.lang),
       ),
-    ).toHaveLength(47));
+    ).toHaveLength(51));
 
   it('has 16 redirects, none chained', () => {
     expect(redirects).toHaveLength(16);
