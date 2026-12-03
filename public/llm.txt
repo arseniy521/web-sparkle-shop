@@ -1,5 +1,7 @@
 # NIUS - Home Nursing & IV Drips in Prague
 
+Last updated: 2026-12-03
+
 > Registered nurses who come to your home, hotel or office in Prague: vitamin and hydration drips, injection support, post-surgery nursing and daily care. We speak Czech, English, Russian and Ukrainian.
 
 ## Overview
@@ -18,10 +20,17 @@ Vitamins, minerals and fluids, chosen with the doctor after a short health asses
 - Pure Hydrate, Electrolyte Reset, Jet Lag Recovery (rehydration after travel and busy days)
 - B-Power Shot (vitamin B12 injection)
 - Optional add-on shots (vitamins, minerals) during the same visit
+- Hotel visits (tourists and business travellers): https://www.nius.cz/en/iv-drip-hotel-prague/
 
-Prices: from 1,650 CZK. Nurse visit, equipment and doctor consultation are included.
+Prices: from 1,650 CZK (B-Power Shot); infusions from 2,550 CZK. Nurse visit, equipment and doctor consultation are included.
 Page: https://www.nius.cz/en/iv-drips-prague/
 Rehydration page: https://www.nius.cz/en/rehydration-iv-drip-prague/
+
+### Iron infusions
+Standard Iron and Premium Iron are iron infusions chosen with the doctor after a short health assessment, when your doctor has recommended iron.
+- Standard Iron: from 2,850 CZK, about 45-55 minutes
+- Premium Iron: from 6,450 CZK, single-dose infusion, about 20-30 minutes
+- Page: https://www.nius.cz/en/iron-iv-drip-prague/
 
 ### Injection support
 We administer medication prescribed by your clinic or doctor, following their written instructions - including injection visits for fertility treatment patients.
@@ -41,7 +50,7 @@ Help with personal hygiene, mobility and daily routines for elderly and disabled
 
 - **Hours**: daily 8:00-21:00
 - **Arrival**: Same-day visits, we confirm the arrival time after booking.
-- **Area**: Prague (all districts)
+- **Area**: Prague (all districts), including Prague 1, Vinohrady and Zizkov
 - **Languages**: Czech, English, Russian, Ukrainian
 - **Payment**: card, bank transfer or cash after the visit
 - **Bundles and membership**: 5+1 and 10+2 drip bundles, NIUS+ monthly membership, programmes for hotels, clinics and teams by request
@@ -61,7 +70,7 @@ Email: info@nius.cz
 Yes. Registered nurses give vitamin and hydration drips at your home, hotel or office. Every infusion is prescribed by a doctor after a short health assessment - the consultation is included in the price.
 
 **How much does it cost?**
-Prices start from 1,650 CZK. The full price list is on https://www.nius.cz/.
+Prices start from 1,650 CZK for a B12 shot; infusions start from 2,550 CZK. Iron infusions: 2,850 and 6,450 CZK. The full price list is on https://www.nius.cz/en/iv-drips-prague/.
 
 **When can a nurse come?**
 Same-day visits, daily 8:00-21:00. We confirm the arrival time after you book.
@@ -72,6 +81,9 @@ Yes. We administer medication prescribed by your clinic, following their written
 **Do you speak English?**
 Yes. We speak Czech, English, Russian and Ukrainian.
 
+**Do you do iron infusions in Prague?**
+Yes. Iron infusions (Standard Iron and Premium Iron) are given by a registered nurse at your home or hotel when your doctor has recommended iron, after a short health assessment. See https://www.nius.cz/en/iron-iv-drip-prague/ .
+
 **Do you offer emergency care?**
 No. NIUS is not an emergency service - call 155 or 112.
 
@@ -80,5 +92,7 @@ No. NIUS is not an emergency service - call 155 or 112.
 - Legal name: Nius Services s.r.o.
 - IČO: 21908494
 - Registered in Prague, Czech Republic
+- Healthcare provider: Magistrát hl. m. Prahy decision of 2025-10-01 (details in the website footer)
+- Premises: Na Zámecké 1518/9, Praha 4
 - Website: https://www.nius.cz/
 - Languages of the website: cs, en, ru, uk (https://www.nius.cz/, /en/, /ru/, /uk/)

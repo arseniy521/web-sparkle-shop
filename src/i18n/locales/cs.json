@@ -334,7 +334,9 @@
     "hydration": "Rehydratace po cestě",
     "hydrationDesc": "Mobilní rehydratace: sestra přijede do vašeho hotelu, Airbnb nebo domů v Praze. Infuze s tekutinami a vitamíny od 2 550 Kč, každou indikuje lékař.",
     "womensDayGift": "Dárek na 8. března",
-    "birthdayGift": "Dárek k narozeninám"
+    "birthdayGift": "Dárek k narozeninám",
+    "iron": "Infuze železa",
+    "ironDesc": "Infuze železa doma nebo v hotelu: Standard Iron 2 850 Kč, Premium Iron 6 450 Kč, po krátkém zhodnocení zdravotního stavu a doporučení lékaře."
   },
   "ivfSupport": {
     "seo": {
@@ -1812,6 +1814,132 @@
       "emailBtn": "Napište nám",
       "reassurance": "Registrované sestry • Celá Praha • Denně 8:00–21:00",
       "hours": "K dispozici každý den 8:00–21:00 • NIUS není záchranná služba. V případě ohrožení volejte 155/112."
+    }
+  },
+  "ironIV": {
+    "seo": {
+      "title": "Infuze železa Praha | Kapačka se železem domů nebo do hotelu | NIUS",
+      "description": "Infuze železa v Praze u vás doma nebo v hotelu, aplikují registrované sestry. Standard Iron 2 850 Kč, Premium Iron 6 450 Kč. Návštěva týž den, denně 8:00–21:00.",
+      "keywords": "infuze železa praha, kapačka se železem praha, železo infuze domů, infuze železa doma, iron infusion prague, mobilní infuze železa"
+    },
+    "breadcrumbs": {
+      "iron": "Infuze železa"
+    },
+    "whatsappMessage": "Dobrý den, chtěl/a bych si objednat infuzi železa v Praze. Můžete přijet k nám?",
+    "hero": {
+      "h1": "Infuze železa v Praze: sestra k vám domů nebo do hotelu",
+      "subtitle": "Pokud vám lékař železo doporučil, registrovaná sestra přijede k vám domů, do hotelu nebo do Airbnb se vším potřebným. Standard Iron 2 850 Kč, Premium Iron 6 450 Kč. Návštěva týž den, denně 8:00–21:00. Čas příjezdu potvrdíme po objednání."
+    },
+    "options": {
+      "title": "Možnosti infuze železa v Praze",
+      "subtitle": "Dvě možnosti. Obě zahrnují návštěvu sestry, veškeré vybavení a konzultaci s lékařem po krátkém zhodnocení zdravotního stavu.",
+      "bookBtn": "Objednat tuto možnost",
+      "compareNote": "Kterou možnost zvolit, se rozhodne s lékařem při krátkém zhodnocení zdravotního stavu. Pokud vám lékař dal konkrétní doporučení, napište nám to při objednání.",
+      "items": {
+        "standard": {
+          "tag": "Standard",
+          "name": "Standard Iron",
+          "price": "2 850",
+          "currency": "Kč",
+          "duration": "Asi 45–55 min",
+          "short": "Infuze železa po krátkém zhodnocení zdravotního stavu.",
+          "includes": [
+            "Návštěva registrované sestry na vaší adrese",
+            "Fyziologický roztok se železem",
+            "Sterilní jednorázové vybavení",
+            "Konzultace s lékařem v ceně"
+          ],
+          "bookMessage": "Dobrý den, chtěl/a bych si objednat Standard Iron v Praze. Můžete přijet k nám?"
+        },
+        "premium": {
+          "tag": "Premium",
+          "name": "Premium Iron",
+          "price": "6 450",
+          "currency": "Kč",
+          "duration": "Asi 20–30 min",
+          "short": "Infuze železa jednou dávkou, kratší návštěva.",
+          "includes": [
+            "Návštěva registrované sestry na vaší adrese",
+            "Železo jednou dávkou ve fyziologickém roztoku",
+            "Sterilní jednorázové vybavení",
+            "Konzultace s lékařem v ceně"
+          ],
+          "bookMessage": "Dobrý den, chtěl/a bych si objednat Premium Iron v Praze. Můžete přijet k nám?"
+        }
+      }
+    },
+    "who": {
+      "title": "Pro koho je infuze železa",
+      "description": "Infuze železa se podává, když vám lékař železo doporučil. Před každou návštěvou provedeme krátké zhodnocení zdravotního stavu a lékař volbu potvrdí. NIUS nenahrazuje vašeho lékaře: máte-li doporučení nebo čerstvé výsledky, napište nám je při objednání."
+    },
+    "howItWorks": {
+      "title": "Jak probíhá návštěva s infuzí železa",
+      "subtitle": "Od objednání po konec infuze.",
+      "steps": {
+        "step1": {
+          "title": "Objednejte online nebo zavolejte",
+          "description": "Vyberte Standard Iron nebo Premium Iron a napište adresu. Návštěva týž den, denně 8:00–21:00."
+        },
+        "step2": {
+          "title": "Krátké zhodnocení stavu",
+          "description": "Zeptáme se na pár zdravotních údajů a lékař infuzi před návštěvou potvrdí. Konzultace je v ceně."
+        },
+        "step3": {
+          "title": "Sestra přijede s vybavením",
+          "description": "Registrovaná sestra přijede k vám domů, do hotelu nebo do Airbnb. Čas příjezdu potvrdíme po objednání."
+        },
+        "step4": {
+          "title": "Infuze a dohled",
+          "description": "Infuze trvá podle varianty asi 20–55 minut. Sestra je s vámi po celou dobu."
+        }
+      }
+    },
+    "faq": {
+      "title": "Infuze železa v Praze: časté dotazy",
+      "subtitle": "Vše, co potřebujete vědět před objednáním.",
+      "items": {
+        "cost": {
+          "question": "Kolik stojí infuze železa v Praze?",
+          "answer": "Standard Iron stojí <strong>2 850 Kč</strong>, Premium Iron <strong>6 450 Kč</strong>. V ceně je návštěva sestry, veškeré vybavení a konzultace s lékařem."
+        },
+        "howLong": {
+          "question": "Jak dlouho infuze železa trvá?",
+          "answer": "Standard Iron trvá asi 45–55 minut, Premium Iron asi 20–30 minut, plus krátké zhodnocení stavu před infuzí."
+        },
+        "doctor": {
+          "question": "Potřebuji doporučení od svého lékaře?",
+          "answer": "Infuze železa se podávají, když vám lékař železo doporučil. Každou infuzi indikuje lékař po krátkém zhodnocení zdravotního stavu a konzultace je v ceně. Máte-li už doporučení nebo čerstvé výsledky, napište nám je při objednání."
+        },
+        "which": {
+          "question": "Jaký je rozdíl mezi Standard Iron a Premium Iron?",
+          "answer": "Obojí jsou infuze železa. Standard Iron trvá asi 45–55 minut. Premium Iron je infuze jednou dávkou s kratší návštěvou, asi 20–30 minut. Volbu provedeme s lékařem při zhodnocení stavu."
+        },
+        "who": {
+          "question": "Kdo infuzi podává?",
+          "answer": "<strong>Registrovaná sestra</strong> se sterilním jednorázovým vybavením, po krátkém zhodnocení zdravotního stavu."
+        },
+        "where": {
+          "question": "Jezdíte do hotelů a Airbnb?",
+          "answer": "Ano, přijedeme k vám <strong>domů, do hotelu, Airbnb nebo do kanceláře</strong> kdekoli v Praze. Adresu napište při objednání."
+        },
+        "hours": {
+          "question": "Kdy může sestra přijet?",
+          "answer": "Návštěva týž den, denně 8:00–21:00. Čas příjezdu potvrdíme po objednání. NIUS není záchranná služba: v nouzi volejte 155/112."
+        },
+        "bring": {
+          "question": "Co mám připravit?",
+          "answer": "Doklad totožnosti, případné doporučení lékaře nebo čerstvé výsledky a pohodlné místo k sezení nebo ležení. Veškeré vybavení přivezeme."
+        }
+      }
+    },
+    "cta": {
+      "title": "Chcete si objednat infuzi železa?",
+      "subtitle": "Objednejte Standard Iron nebo Premium Iron. Návštěva týž den, denně 8:00–21:00. Čas příjezdu potvrdíme po objednání.",
+      "reassurance": "Registrované sestry • Všechny pražské čtvrti • Denně 8:00–21:00"
+    },
+    "llmSummary": {
+      "title": "O infuzích železa v Praze",
+      "content": "NIUS poskytuje mobilní infuze železa v Praze. Registrovaná sestra přijede k vám domů, do hotelu nebo do Airbnb. Dvě možnosti: Standard Iron, 2 850 Kč, asi 45–55 minut, a Premium Iron, 6 450 Kč, infuze jednou dávkou asi 20–30 minut. Infuze železa se podávají, když vám lékař železo doporučil; každou infuzi indikuje lékař po krátkém zhodnocení zdravotního stavu a konzultace je v ceně. Návštěva týž den, denně 8:00–21:00; čas příjezdu potvrdíme po objednání. NIUS obsluhuje všechny pražské čtvrti. Objednávka přes formulář na www.nius.cz nebo WhatsApp +420 773 629 123. NIUS není záchranná služba. V nouzi volejte 155/112."
     }
   },
   "onboarding": {

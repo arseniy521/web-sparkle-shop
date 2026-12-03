@@ -55,6 +55,16 @@ export const pages: readonly PageRoute[] = [
     },
   },
   {
+    id: 'iron-infusion',
+    template: 'IronInfusion',
+    paths: {
+      cs: '/infuze-zeleza-praha/',
+      en: '/en/iron-iv-drip-prague/',
+      ru: '/ru/kapelnitsa-s-zhelezom-praga/',
+      uk: '/uk/krapelnytsia-iz-zalizom-praga/',
+    },
+  },
+  {
     id: 'womens-day-gift',
     template: 'WomensDayGift',
     paths: {

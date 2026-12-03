@@ -15,6 +15,7 @@ module.exports = {
         '/sestricka-praha-zizkov/',
         '/privacy/',
         '/iv-kapacky-praha/',
+        '/infuze-zeleza-praha/',
       ],
     },
     assert: {

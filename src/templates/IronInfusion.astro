@@ -1,0 +1,302 @@
+---
+// Iron infusion landing page (route id `iron-infusion`): Standard Iron and Premium Iron in plain
+// HTML, so that crawlers and language models read the prices without running the menu script.
+// Prices in the schema come from IV_DRIP_OFFERS (src/data/dripPrices.ts), the same source as the
+// IV drips page; the texts of the offers are in the locale files under `ironIV`.
+// Wording follows the content rules: iron only "when your doctor has recommended iron", after a
+// short health assessment; no deficiency, anaemia or dose claims.
+import { CircleCheck, Clock, MapPin, MessageCircle, Phone, Shield, Star } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import BookingLink from '@/components/BookingLink.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import RelatedServices from '@/components/RelatedServices.astro';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp.astro';
+import FaqAccordion from '@/components/drip-landing/FaqAccordion.astro';
+import { IV_DRIP_OFFERS } from '@/data/dripPrices.ts';
+import { createT } from '@/i18n/t.ts';
+import { safeRichHtml } from '@/i18n/rich.ts';
+import { absoluteUrl, pageUrl } from '@/routes/urls.ts';
+import type { Lang, PageRoute } from '@/routes/types.ts';
+import type { PageMeta } from '@/seo/head.ts';
+
+interface Props {
+  route: PageRoute;
+  lang: Lang;
+}
+
+const { route, lang } = Astro.props;
+const t = createT(lang);
+
+const phone = '+420773629123';
+const whatsappNumber = '420773629123';
+
+const asStringArray = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+const stripHtml = (value: string) => value.replace(/<[^>]*>/g, '');
+
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t('ironIV.whatsappMessage'))}`;
+const pageAddress = absoluteUrl(pageUrl(route.id, lang));
+
+const optionKeys = ['standard', 'premium'] as const;
+const optionCodes = { standard: 'standard_iron', premium: 'premium_iron' } as const;
+const stepKeys = ['step1', 'step2', 'step3', 'step4'] as const;
+const faqKeys = ['cost', 'howLong', 'doctor', 'which', 'who', 'where', 'hours', 'bring'] as const;
+const trustBadges = [
+  ['licensedNurses', Shield],
+  ['rating', Star],
+  ['available', Clock],
+  ['allDistricts', MapPin],
+] as const;
+
+const priceOf = (code: string) => IV_DRIP_OFFERS.find((offer) => offer.code === code)?.priceCzk ?? 0;
+const ironPrices = optionKeys.map((key) => priceOf(optionCodes[key]));
+
+const faqItems = faqKeys.map((key) => {
+  const answer = t(`ironIV.faq.items.${key}.answer`);
+  return { question: t(`ironIV.faq.items.${key}.question`), answer, answerHtml: safeRichHtml(answer) };
+});
+
+const meta: PageMeta = {
+  title: t('ironIV.seo.title'),
+  description: t('ironIV.seo.description'),
+  keywords: t('ironIV.seo.keywords'),
+  ogImage: 'https://www.nius.cz/og-image.jpg',
+  ogType: 'website',
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'MedicalBusiness',
+        name: 'NIUS – Iron IV Drip Prague',
+        description: t('ironIV.seo.description'),
+        url: pageAddress,
+        image: 'https://www.nius.cz/og-image.jpg',
+        telephone: phone,
+        priceRange: `${Math.min(...ironPrices)}-${Math.max(...ironPrices)} CZK`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Praha',
+          addressCountry: 'CZ',
+        },
+        areaServed: { '@type': 'City', name: 'Prague' },
+        openingHours: 'Mo-Su 08:00-21:00',
+        medicalSpecialty: ['IV Therapy', 'Mobile Nursing'],
+        availableLanguage: ['en', 'cs', 'ru', 'uk'],
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Iron infusions Prague',
+        itemListElement: optionKeys.map((key) => ({
+          '@type': 'Offer',
+          name: t(`ironIV.options.items.${key}.name`),
+          description: t(`ironIV.options.items.${key}.short`),
+          price: priceOf(optionCodes[key]),
+          priceCurrency: 'CZK',
+          url: pageAddress,
+          availability: 'https://schema.org/InStock',
+          itemOffered: {
+            '@type': 'Service',
+            name: t(`ironIV.options.items.${key}.name`),
+            provider: { '@type': 'MedicalBusiness', name: 'NIUS Prague' },
+          },
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: stripHtml(item.answer),
+          },
+        })),
+      },
+    ],
+  },
+};
+---
+
+<BaseLayout route={route} lang={lang} meta={meta}>
+  <div class="min-h-screen flex flex-col">
+    <Header route={route} lang={lang} />
+
+    <main class="flex-1">
+      <Breadcrumbs lang={lang} items={[
+        { label: t('hydrationIV.breadcrumbs.services'), href: pageUrl('home', lang) + '#services' },
+        { label: t('hydrationIV.breadcrumbs.ivDrips'), href: pageUrl('iv-drips', lang) },
+        { label: t('ironIV.breadcrumbs.iron') },
+      ]} />
+
+      <section class="py-16 md:py-20 px-4 bg-bone">
+        <div class="container mx-auto max-w-6xl">
+          <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-8 text-sm">
+            {trustBadges.map(([key, Icon]) => (
+              <div class="flex items-center gap-2">
+                <Icon class="w-5 h-5 text-primary" />
+                <span class="font-medium">{t(`hydrationIV.trustBadges.${key}`)}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="text-center space-y-6">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight md:leading-none lg:leading-none">
+              {t('ironIV.hero.h1')}
+            </h1>
+            <p class="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+              {t('ironIV.hero.subtitle')}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <a href={`tel:${phone}`}>
+                <Button size="lg" class="w-full sm:w-auto">
+                  <Phone class="mr-2 h-5 w-5" />
+                  {t('hydrationIV.hero.callBtn', { phone })}
+                </Button>
+              </a>
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" class="w-full sm:w-auto">
+                  <MessageCircle class="mr-2 h-5 w-5" />
+                  {t('hydrationIV.hero.whatsappBtn')}
+                </Button>
+              </a>
+              <BookingLink serviceCode="standard_iron">
+                <Button size="lg" variant="secondary" class="w-full sm:w-auto">
+                  {t('hydrationIV.hero.bookBtn')}
+                </Button>
+              </BookingLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="options" class="py-16 md:py-20 px-4">
+        <div class="container mx-auto max-w-5xl">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">{t('ironIV.options.title')}</h2>
+            <p class="text-lg text-muted-foreground max-w-3xl mx-auto">{t('ironIV.options.subtitle')}</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            {optionKeys.map((key) => {
+              const includes = asStringArray(t(`ironIV.options.items.${key}.includes`, { returnObjects: true }));
+              return (
+                <Card class="p-6 md:p-8 flex flex-col">
+                  <div class="text-xs font-semibold text-primary mb-3">{t(`ironIV.options.items.${key}.tag`)}</div>
+                  <h3 class="text-2xl font-semibold mb-2">{t(`ironIV.options.items.${key}.name`)}</h3>
+                  <div class="text-4xl font-bold text-primary mb-1">
+                    {t(`ironIV.options.items.${key}.price`)} {t(`ironIV.options.items.${key}.currency`)}
+                  </div>
+                  <div class="text-sm text-muted-foreground mb-4">{t(`ironIV.options.items.${key}.duration`)}</div>
+                  <p class="text-sm text-muted-foreground mb-4">{t(`ironIV.options.items.${key}.short`)}</p>
+                  <div class="space-y-2 mb-6 flex-1">
+                    {includes.map((item) => (
+                      <div class="flex gap-2 text-sm">
+                        <CircleCheck class="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <BookingLink serviceCode={optionCodes[key]}>
+                    <Button variant="outline" class="w-full">{t('ironIV.options.bookBtn')}</Button>
+                  </BookingLink>
+                </Card>
+              );
+            })}
+          </div>
+          <p class="text-sm text-muted-foreground text-center mt-6">{t('ironIV.options.compareNote')}</p>
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20 px-4 bg-muted/30">
+        <div class="container mx-auto max-w-5xl">
+          <Card class="p-6 md:p-8 bg-primary/5 border-primary/20">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('ironIV.who.title')}</h2>
+            <p class="text-muted-foreground leading-relaxed">{t('ironIV.who.description')}</p>
+          </Card>
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20 px-4">
+        <div class="container mx-auto max-w-5xl">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">{t('ironIV.howItWorks.title')}</h2>
+            <p class="text-lg text-muted-foreground">{t('ironIV.howItWorks.subtitle')}</p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-6">
+            {stepKeys.map((key, index) => (
+              <Card class="p-6">
+                <div class="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+                  {index + 1}
+                </div>
+                <h3 class="font-semibold mb-2">{t(`ironIV.howItWorks.steps.${key}.title`)}</h3>
+                <p class="text-sm text-muted-foreground">{t(`ironIV.howItWorks.steps.${key}.description`)}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20 px-4 bg-muted/30">
+        <div class="container mx-auto max-w-5xl">
+          <Card class="p-6 md:p-8 bg-primary/5 border-primary/20">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('hydrationIV.whereWeCome.title')}</h2>
+            <p class="text-muted-foreground leading-relaxed" set:html={safeRichHtml(t('hydrationIV.whereWeCome.description'))} />
+          </Card>
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20 px-4">
+        <div class="container mx-auto max-w-3xl">
+          <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">{t('ironIV.faq.title')}</h2>
+            <p class="text-lg text-muted-foreground">{t('ironIV.faq.subtitle')}</p>
+          </div>
+          <FaqAccordion items={faqItems} />
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20 px-4 bg-primary text-primary-foreground">
+        <div class="container mx-auto max-w-4xl text-center">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">{t('ironIV.cta.title')}</h2>
+          <p class="text-lg opacity-90 mb-8">{t('ironIV.cta.subtitle')}</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href={`tel:${phone}`}>
+              <Button size="lg" variant="secondary" class="w-full sm:w-auto">
+                <Phone class="mr-2 h-5 w-5" />
+                {t('hydrationIV.cta.callBtn', { phone })}
+              </Button>
+            </a>
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              <Button size="lg" variant="outline" class="w-full sm:w-auto bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
+                <MessageCircle class="mr-2 h-5 w-5" />
+                {t('hydrationIV.cta.whatsappBtn')}
+              </Button>
+            </a>
+            <BookingLink serviceCode="standard_iron">
+              <Button size="lg" variant="secondary" class="w-full sm:w-auto">
+                {t('hydrationIV.cta.bookBtn')}
+              </Button>
+            </BookingLink>
+          </div>
+          <p class="text-sm opacity-80 mt-6">{t('ironIV.cta.reassurance')}</p>
+        </div>
+      </section>
+
+      <RelatedServices lang={lang} currentId={route.id} />
+      <div class="px-4 py-10">
+        <div class="container mx-auto max-w-5xl">
+          <Card class="p-6">
+            <h2 class="text-xl font-semibold mb-3">{t('ironIV.llmSummary.title')}</h2>
+            <p class="text-sm text-muted-foreground leading-relaxed">{t('ironIV.llmSummary.content')}</p>
+          </Card>
+        </div>
+      </div>
+    </main>
+
+    <Footer route={route} lang={lang} />
+    <FloatingWhatsApp />
+  </div>
+</BaseLayout>
