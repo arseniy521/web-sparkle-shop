@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { IV_DRIP_OFFERS } from '@/data/dripPrices.ts';
+import { niusMenuShadowHtml } from './nius-menu-html.ts';
+
+// The catalog of public/js/nius-menu.js: 12 drips and shots, 3 nursing visits.
+const MENU_SERVICES = 15;
+const cards = (html: string) => html.match(/<article class="drip-card/g)?.length ?? 0;
+
+describe('niusMenuShadowHtml', () => {
+  it.each(['cs', 'en', 'ru', 'uk'])('renders the whole catalog with its styles for %s', (lang) => {
+    const html = niusMenuShadowHtml('menu', lang);
+    expect(html.startsWith('<style>')).toBe(true);
+    expect(html).toContain('<h2 class="sh-title">');
+    expect(cards(html)).toBe(MENU_SERVICES);
+    // Nothing in the cart at build time: every card offers the quick add.
+    expect(html.match(/data-quick-add/g)).toHaveLength(MENU_SERVICES);
+  });
+
+  it('shows every drip price of the landing page', () => {
+    const html = niusMenuShadowHtml('menu', 'en');
+    for (const drip of IV_DRIP_OFFERS) {
+      expect(html, drip.name).toContain(`data-code="${drip.code}"`);
+      expect(html, drip.name).toContain(`drip-price">${drip.priceCzk.toLocaleString('cs-CZ')}<small>`);
+    }
+  });
+
+  it('is in the language of the page', () => {
+    expect(niusMenuShadowHtml('menu', 'cs')).toContain('Pooperační převaz');
+    expect(niusMenuShadowHtml('menu', 'en')).toContain('Post-Op Wound Dressing');
+    expect(niusMenuShadowHtml('menu', 'en')).not.toContain('Pooperační převaz');
+  });
+
+  it('renders the other sections of the component too', () => {
+    expect(niusMenuShadowHtml('packages', 'en')).toContain('5 + 1 Bundle');
+    expect(cards(niusMenuShadowHtml('packages', 'en'))).toBe(0);
+  });
+});
