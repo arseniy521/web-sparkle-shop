@@ -14,6 +14,8 @@ const BLOG_EN = pageUrl('blog', 'en');
 const [LITE, HYDRATE] = stubData.services;
 const FAQ_COUNT = 8;
 const GUIDE_DRIPS = 9;
+// The catalog of public/js/nius-menu.js: 12 drips and shots, 3 nursing visits.
+const MENU_SERVICES = 15;
 const PHONE = { width: 390, height: 844 };
 
 const card = (page: Page, code = LITE.code) =>
@@ -156,11 +158,15 @@ test.describe('without JavaScript', () => {
   test('the page without JavaScript keeps the menu heading, the price list, the drip guide and every FAQ answer', async ({ page }) => {
     await open(page);
 
-    // The catalog itself needs JavaScript; the HTML keeps the heading and the text list of
-    // services and prices that MenuSection.astro renders for search engines.
+    // The catalog's markup is in the HTML (a declarative shadow root rendered at build time,
+    // MenuSection.astro): every service with its price is visible, in the page's language.
     await expect(page.locator('#menu-intro h2')).toBeVisible();
-    await expect(page.locator('#menu li')).toHaveCount(14);
-    await expect(page.locator('#menu li').first()).toContainText('Immunity Lite');
+    const services = page.locator('#menu nius-menu[section="menu"] .drip-card');
+    await expect(services).toHaveCount(MENU_SERVICES);
+    for (const service of await services.all()) await expect(service).toBeVisible();
+    await expect(services.first()).toContainText('Immunity Lite');
+    await expect(services.first()).toContainText(/2\s900/);
+    await expect(page.locator('#menu nius-menu').getByText('Pooperační převaz')).toBeVisible();
 
     // The guide is visible text: name, price, description and composition of every drip.
     const drips = page.locator('#drip-guide [data-drip]');
