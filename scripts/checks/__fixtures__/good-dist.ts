@@ -34,6 +34,8 @@ function pageHtml(entry: ReturnType<typeof allPageEntries>[number]): string {
     .map((l) => `<meta property="og:locale:alternate" content="${LOCALES[l]}">`)
     .join('');
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', url: canonical });
+  // The home page links to every page, so that no page is an orphan.
+  const nav = pagePath === '/' ? allPageEntries().map((e) => ` <a href="${e.path}">Page</a>`).join('') : '';
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title>
 <meta name="description" content="${description}">${robots}
 <link rel="canonical" href="${canonical}">${alternates}
@@ -46,7 +48,7 @@ function pageHtml(entry: ReturnType<typeof allPageEntries>[number]): string {
 <meta name="twitter:image" content="${absoluteUrl('/og-image.jpg')}">
 <meta property="og:locale" content="${LOCALES[lang]}">${locales}
 <script type="application/ld+json">${jsonLd}</script></head>
-<body><h1>Heading ${pagePath}</h1><a href="/">Home</a> <a href="/brand/logo.svg">Logo</a>
+<body><h1>Heading ${pagePath}</h1><a href="/">Home</a> <a href="/brand/logo.svg">Logo</a>${nav}
 <img src="/og-image.jpg" alt="Photo"></body></html>`;
 }
 

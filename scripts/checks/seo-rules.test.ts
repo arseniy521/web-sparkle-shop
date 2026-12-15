@@ -69,7 +69,11 @@ describe('manifest rules', () => {
   }
 
   it('manifest-page-missing: a manifest page with no HTML', () => {
-    const dir = build((d) => remove(d, 'en/privacy'));
+    // The link of the home page goes with the page, or it would be a broken link as well.
+    const dir = build((d) => {
+      remove(d, 'en/privacy');
+      edit(d, 'index.html', (t) => t.replace(' <a href="/en/privacy/">Page</a>', ''));
+    });
     const findings = checkDist({ distDir: dir });
     expect(rulesOf(findings)).toEqual(['manifest-page-missing']);
     expect(findings).toContainEqual(expect.objectContaining({ path: '/en/privacy/' }));
@@ -532,6 +536,22 @@ describe('links and images', () => {
       expect.objectContaining({ path: '/en/birthday-gift-prague/', detail: expect.stringContaining(detail) }),
     );
   };
+
+  it('page-orphan: an indexable page no other page links to', () => {
+    const dir = build((d) => edit(d, 'index.html', (t) => t.replace(' <a href="/en/birthday-gift-prague/">Page</a>', '')));
+    const findings = checkDist({ distDir: dir });
+    expect(findings).toEqual([{ rule: 'page-orphan', path: '/en/birthday-gift-prague/', detail: 'no other page links to it' }]);
+  });
+
+  it('page-orphan: a link from the page itself does not count, a noindex page is not reported', () => {
+    const dir = build((d) => {
+      edit(d, 'index.html', (t) => t.replace(' <a href="/en/birthday-gift-prague/">Page</a>', '').replace(' <a href="/ru/blog/">Page</a>', ''));
+      edit(d, page, (t) => t.replace('</body>', '<a href="/en/birthday-gift-prague/">Self</a></body>'));
+    });
+    expect(checkDist({ distDir: dir })).toEqual([
+      { rule: 'page-orphan', path: '/en/birthday-gift-prague/', detail: 'no other page links to it' },
+    ]);
+  });
 
   it('link-to-redirect: a link to a redirect source', () => {
     expectOnly(withBody(link('/iv-drips-prague/')), 'link-to-redirect', '/iv-drips-prague/');
