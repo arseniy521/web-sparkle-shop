@@ -1,9 +1,9 @@
 ---
-// Port of the MenuSection of old:src/components/MenuSection.tsx: the catalog web component
-// (public/js/nius-menu.js, loaded in <head> by every template that renders this section). Its markup
-// is rendered at build time into a declarative shadow root (nius-menu-html.ts): the services, prices
-// and compositions are visible HTML in the page's language before and without JavaScript, and the
-// component takes the root over when its script runs. cart-codes starts empty, as in the old HTML;
+// Port of the MenuSection of old:src/components/MenuSection.tsx: the service catalog <nius-menu>.
+// Its markup is rendered at build time into a declarative shadow root (nius-menu-html.ts): the
+// services, prices and compositions are visible HTML in the page's language without JavaScript.
+// public/js/nius-menu.js, loaded in <head> by every template that renders this section, only wires
+// its buttons. cart-codes starts empty, as in the old HTML;
 // cart-core.ts keeps it in sync. The scroll margin keeps the section's top below the fixed header
 // when a link or a booking button scrolls to #menu.
 import type { Lang } from '@/routes/types.ts';

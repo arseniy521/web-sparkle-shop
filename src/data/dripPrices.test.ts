@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import cs from '../i18n/locales/cs.json' with { type: 'json' };
 import { DRIP_GUIDE_CATEGORIES, IV_DRIP_OFFERS } from './dripPrices';
 
-// The landing page's drips must match what the menu shows (public/js/nius-menu.js).
-const menuSource = readFileSync(join(process.cwd(), 'public/js/nius-menu.js'), 'utf8');
+// The landing page's drips must match what the menu shows (src/components/home/nius-menu-render.js).
+const menuSource = readFileSync(join(process.cwd(), 'src/components/home/nius-menu-render.js'), 'utf8');
 
 function menuEntry(name: string): { code: string; price: number } | null {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

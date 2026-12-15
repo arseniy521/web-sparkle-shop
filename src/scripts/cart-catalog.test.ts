@@ -1,11 +1,9 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import cs from '@/i18n/locales/cs.json';
 import en from '@/i18n/locales/en.json';
 import ru from '@/i18n/locales/ru.json';
 import uk from '@/i18n/locales/uk.json';
+import { NIUS_CATEGORIES, NIUS_I18N, NIUS_SHOTS } from '@/components/home/nius-menu-render.js';
 import { SERVICE_I18N, WEBSITE_HIDDEN_SERVICE_CODES, isOfferedOnWebsite } from './cart-catalog';
 
 // Ports of the old site's offeredOnWebsite.test.ts and src/i18n/serviceNames.test.ts (main f0d216d).
@@ -47,8 +45,6 @@ const locales: Record<string, Catalog> = {
   uk: uk.serviceCatalog as Catalog,
 };
 
-// The service catalog web component in public/.
-const menuScriptPath = path.resolve(import.meta.dirname, '../../public/js/nius-menu.js');
 
 interface MenuItem {
   name: string;
@@ -60,17 +56,12 @@ interface MenuData {
   NIUS_SHOTS: MenuItem[];
 }
 
-let menuData: MenuData | undefined;
-
-/** The data of the menu web component, read by running the real script (once: it declares globals). */
+/** The data of the service catalog (nius-menu-render.js). */
 function loadMenuData(): MenuData {
-  if (menuData) return menuData;
-  const source = readFileSync(menuScriptPath, 'utf8');
-  menuData = vm.runInThisContext(`${source}\n;({ NIUS_I18N, NIUS_CATEGORIES, NIUS_SHOTS });`, { filename: menuScriptPath }) as MenuData;
-  return menuData;
+  return { NIUS_I18N, NIUS_CATEGORIES, NIUS_SHOTS } as MenuData;
 }
 
-/** Display name per service code, resolved the way nius-menu.js renders cards, modals and booster chips. */
+/** Display name per service code, resolved the way nius-menu-render.js renders cards, modals and booster chips. */
 function menuNames(menu: MenuData, lang: string): Map<string, string> {
   const t = menu.NIUS_I18N[lang] ?? menu.NIUS_I18N.en;
   const names = new Map<string, string>();

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { IV_DRIP_OFFERS } from '@/data/dripPrices.ts';
 import { niusMenuShadowHtml } from './nius-menu-html.ts';
 
-// The catalog of public/js/nius-menu.js: 12 drips and shots, 3 nursing visits.
+// The catalog of nius-menu-render.js: 12 drips and shots, 3 nursing visits.
 const MENU_SERVICES = 15;
 const cards = (html: string) => html.match(/<article class="drip-card/g)?.length ?? 0;
 
@@ -34,6 +34,16 @@ describe('niusMenuShadowHtml', () => {
     // Unique dialog titles.
     const titles = html.match(/id="service-modal-title-[\w-]+"/g) ?? [];
     expect(new Set(titles).size).toBe(MENU_SERVICES);
+  });
+
+  it('carries the hooks public/js/nius-menu.js wires', () => {
+    const html = niusMenuShadowHtml('menu', 'cs');
+    const labels = JSON.parse(html.match(/data-labels="([^"]*)"/)![1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+    expect(labels).toMatchObject({ quickAdd: 'Do košíku', viewCart: 'Přejít do košíku', addSelected: 'Přidat vybrané' });
+    expect(Object.values(labels).every((value) => typeof value === 'string' && value)).toBe(true);
+    expect(html).toContain('data-modal-for="immunity-0" data-code="immunity_lite" data-price="2900"');
+    expect(html).toMatch(/class="upsell-chip" aria-pressed="false" data-shot="vitd" data-code="vitamin_d_shot" data-price="850"/);
+    expect(niusMenuShadowHtml('packages', 'cs')).not.toContain('data-labels');
   });
 
   it('is in the language of the page', () => {
