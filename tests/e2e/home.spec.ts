@@ -289,4 +289,23 @@ test.describe('without JavaScript', () => {
       await expect(answer).toBeVisible();
     }
   });
+
+  test('the home page shows the service menu, the bundles and NIUS+ in its language', async ({ page }) => {
+    await prepare(page);
+    await page.goto(HOME);
+
+    // The catalog's three sections are rendered at build time into declarative shadow roots.
+    const services = page.locator('nius-menu[section="menu"] .drip-card');
+    await expect(services).toHaveCount(15);
+    for (const service of await services.all()) await expect(service).toBeVisible();
+
+    const bundles = page.locator('#bundles nius-menu');
+    await expect(bundles.getByText('Balíček 5 + 1')).toBeVisible();
+    await expect(bundles.getByText('Balíček 10 + 2')).toBeVisible();
+
+    const membership = page.locator('#membership nius-menu');
+    await expect(membership.getByText('Předplatné NIUS+')).toBeVisible();
+    await expect(membership.getByText(/^6\s200$/)).toBeVisible();
+    await expect(membership.getByText(/^8\s900$/)).toBeVisible();
+  });
 });

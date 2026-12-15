@@ -1,14 +1,20 @@
 ---
-// Port of the BundlesSection of old:src/components/MenuSection.tsx.
+// Port of the BundlesSection of old:src/components/MenuSection.tsx. The component's markup is
+// rendered at build time into a declarative shadow root (nius-menu-html.ts, see MenuSection.astro):
+// the bundles and their perks are visible HTML without JavaScript.
 import type { Lang } from '@/routes/types.ts';
+import { niusMenuShadowHtml } from './nius-menu-html.ts';
 
 interface Props {
   lang: Lang;
 }
+
+const { lang } = Astro.props;
+const shadowHtml = niusMenuShadowHtml('packages', lang);
 ---
 
 <section id="bundles" class="py-8 md:py-16" style="background: var(--color-bg);">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-    <nius-menu section="packages" locale={Astro.props.lang}></nius-menu>
+    <nius-menu section="packages" locale={lang}><template shadowrootmode="open" set:html={shadowHtml} /></nius-menu>
   </div>
 </section>

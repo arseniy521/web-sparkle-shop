@@ -30,8 +30,15 @@ describe('niusMenuShadowHtml', () => {
     expect(niusMenuShadowHtml('menu', 'en')).not.toContain('Pooperační převaz');
   });
 
-  it('renders the other sections of the component too', () => {
-    expect(niusMenuShadowHtml('packages', 'en')).toContain('5 + 1 Bundle');
-    expect(cards(niusMenuShadowHtml('packages', 'en'))).toBe(0);
+  it('renders the bundles and NIUS+ sections, without the catalog', () => {
+    const packages = niusMenuShadowHtml('packages', 'cs');
+    expect(packages).toContain('Balíček 5 + 1');
+    expect(packages).toContain('Balíček 10 + 2');
+    expect(cards(packages)).toBe(0);
+
+    const subscription = niusMenuShadowHtml('subscription', 'cs');
+    expect(subscription).toContain('Předplatné NIUS+');
+    expect(subscription).toContain('Kč / měsíc');
+    expect(cards(subscription)).toBe(0);
   });
 });
