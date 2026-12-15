@@ -5,7 +5,7 @@ import PayGooglepay from '@/components/icons/PayGooglepay.astro';
 import PayMastercard from '@/components/icons/PayMastercard.astro';
 import PayVisa from '@/components/icons/PayVisa.astro';
 import { createT } from '@/i18n/t.ts';
-import { pageUrl } from '@/routes/urls.ts';
+import { hasPage, pageUrl } from '@/routes/urls.ts';
 import type { Lang, PageRoute } from '@/routes/types.ts';
 
 interface Props {
@@ -15,6 +15,22 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = createT(lang);
+
+// Every service page of the language, so that each one has a link from every page. Pages that exist
+// in one language only carry their label in that language.
+const serviceLinks = [
+  { id: 'iv-drips', label: t('footerNew.ivDrips') },
+  { id: 'iv-drip-hotel', label: 'IV Drip at Your Hotel' },
+  { id: 'iron-infusion', label: t('specializedServices.iron') },
+  { id: 'rehydration-drip', label: t('specializedServices.hydration') },
+  { id: 'ivf-support', label: t('footerNew.ivfSupport') },
+  { id: 'post-surgery', label: t('specializedServices.postSurgery') },
+  { id: 'disabled-care', label: t('specializedServices.disabled') },
+  { id: 'district-praha-1', label: 'Sestřička Praha 1' },
+  { id: 'district-vinohrady', label: 'Sestřička Vinohrady' },
+  { id: 'district-zizkov', label: 'Sestřička Žižkov' },
+  { id: 'blog', label: 'Blog' },
+].filter((link) => hasPage(link.id, lang));
 ---
 
 <footer style="background-color: var(--color-indigo);" class="py-16 pb-24 relative overflow-hidden">
@@ -49,11 +65,9 @@ const t = createT(lang);
           {t('footerNew.services')}
         </h4>
         <ul class="space-y-2">
-          <li><a href={pageUrl('iv-drips', lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">{t('footerNew.ivDrips')}</a></li>
-          <li><a href={pageUrl('ivf-support', lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">{t('footerNew.ivfSupport')}</a></li>
-          <li><a href={pageUrl('post-surgery', lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">{t('specializedServices.postSurgery')}</a></li>
-          <li><a href={pageUrl('disabled-care', lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">{t('specializedServices.disabled')}</a></li>
-          <li><a href={pageUrl('blog', lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">Blog</a></li>
+          {serviceLinks.map((link) => (
+            <li><a href={pageUrl(link.id, lang)} class="text-xs font-body" style="color: rgba(255,255,255,0.5);">{link.label}</a></li>
+          ))}
         </ul>
       </div>
 

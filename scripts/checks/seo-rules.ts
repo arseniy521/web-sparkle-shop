@@ -387,6 +387,20 @@ function checkLinksAndImages(ctx: Ctx, { entry, facts }: PageInfo): void {
   }
 }
 
+// An indexable page that no other built page links to: crawlers find it only through the sitemap,
+// and nothing on the site tells search engines that it matters.
+function checkOrphans(ctx: Ctx): void {
+  const linked = new Set<string>();
+  for (const { entry, facts } of ctx.pages.values()) {
+    for (const link of facts.internalLinks) if (link !== entry.path) linked.add(link);
+  }
+  for (const { entry, facts } of ctx.pages.values()) {
+    if (!hasNoindex(facts) && !linked.has(entry.path)) {
+      ctx.add('page-orphan', entry.path, 'no other page links to it');
+    }
+  }
+}
+
 const listPairs = (pairs: Array<{ hreflang: string; href: string }>) =>
   pairs.map((x) => `${x.hreflang}=${x.href}`).join(', ') || 'none';
 
@@ -479,6 +493,7 @@ export function checkDist(input: {
     checkStructuredData(ctx, info);
     checkLinksAndImages(ctx, info);
   }
+  checkOrphans(ctx);
   checkRedirects(ctx);
   checkSitemap(ctx);
   checkRobotsAndRequiredFiles(ctx);
