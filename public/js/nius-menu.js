@@ -778,13 +778,13 @@ class NiusMenu extends HTMLElement {
   }
 
   closeModal() {
-    const modal = this.shadowRoot.querySelector('[data-modal]');
-    if (modal?.open) modal.close();
+    const modal = this.shadowRoot.querySelector('[data-modal][open]');
+    if (modal) modal.close();
     this.releaseModal();
   }
 
   releaseModal() {
-    if (this.bodyOverflow === undefined || this.shadowRoot.querySelector('[data-modal]')?.open) return;
+    if (this.bodyOverflow === undefined || this.shadowRoot.querySelector('[data-modal][open]')) return;
     document.body.style.overflow = this.bodyOverflow;
     this.bodyOverflow = undefined;
     this.modalTrigger?.focus({ preventScroll: true });
@@ -801,14 +801,15 @@ class NiusMenu extends HTMLElement {
   }
 
   render(section, accent) {
+    const withMenu = section === 'all' || section === 'menu' || section === 'menu-packages';
     this.shadowRoot.innerHTML = `
       ${this.styles(accent)}
       <div class="nius-root">
-        ${(section === 'all' || section === 'menu' || section === 'menu-packages') ? this.renderMenu() : ''}
+        ${withMenu ? this.renderMenu() : ''}
         ${(section === 'all' || section === 'packages' || section === 'menu-packages') ? this.renderPackages() : ''}
         ${(section === 'all' || section === 'subscription') ? this.renderSubscription() : ''}
       </div>
-      <dialog class="modal-content" data-modal aria-labelledby="service-modal-title"></dialog>
+      ${withMenu ? this.renderModals() : ''}
     `;
     this.attachListeners();
     this.syncCartButtons();
@@ -1328,6 +1329,15 @@ class NiusMenu extends HTMLElement {
     `;
   }
 
+  // One closed dialog per service with its details (composition, "good for", boosters) already in
+  // the markup, so that they are text of the page; a card's click refreshes and opens its dialog.
+  renderModals() {
+    return Object.entries(NIUS_CATEGORIES).map(([catId, cat]) => cat.drips.map((d, i) => {
+      const key = `${catId}-${i}`;
+      return `<dialog class="modal-content" data-modal data-modal-for="${key}" aria-labelledby="service-modal-title-${key}">${this.renderModal(d, NIUS_UPSELLS_BY_CAT[catId] || [], key)}</dialog>`;
+    }).join('')).join('');
+  }
+
   renderDripCard(d, catId, idx) {
     const dt = (this.t.drips && this.t.drips[d.name]) || {};
     const name = dt.name || d.name;
@@ -1438,7 +1448,6 @@ class NiusMenu extends HTMLElement {
   }
 
   attachListeners() {
-    const modal = this.shadowRoot.querySelector('[data-modal]');
 
     this.shadowRoot.querySelectorAll('.cat-tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -1482,7 +1491,9 @@ class NiusMenu extends HTMLElement {
           detail: { cta: 'view_service', source: 'service_catalog', service_code: d.code || '' }
         }));
         const upsellIds = NIUS_UPSELLS_BY_CAT[catId] || [];
-        modal.innerHTML = this.renderModal(d, upsellIds);
+        const modal = this.shadowRoot.querySelector(`[data-modal-for="${card.dataset.drip}"]`);
+        if (!modal) return;
+        modal.innerHTML = this.renderModal(d, upsellIds, card.dataset.drip);
         this.modalTrigger = card.querySelector('.drip-info');
         this.bodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -1508,15 +1519,17 @@ class NiusMenu extends HTMLElement {
       });
     });
 
-    modal.addEventListener('click', (event) => {
-      const rect = modal.getBoundingClientRect();
-      if (event.target === modal && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) this.closeModal();
+    this.shadowRoot.querySelectorAll('[data-modal]').forEach(modal => {
+      modal.addEventListener('click', (event) => {
+        const rect = modal.getBoundingClientRect();
+        if (event.target === modal && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) this.closeModal();
+      });
+      modal.addEventListener('cancel', (event) => { event.preventDefault(); this.closeModal(); });
+      modal.addEventListener('close', () => this.releaseModal());
     });
-    modal.addEventListener('cancel', (event) => { event.preventDefault(); this.closeModal(); });
-    modal.addEventListener('close', () => this.releaseModal());
   }
 
-  renderModal(d, upsellIds) {
+  renderModal(d, upsellIds, key) {
     const dt = (this.t.drips && this.t.drips[d.name]) || {};
     const name = dt.name || d.name;
     const tagline = dt.tagline || d.tagline;
@@ -1541,7 +1554,7 @@ class NiusMenu extends HTMLElement {
 
     return `
       <div class="modal-header">
-        <h2 class="modal-name" id="service-modal-title">${name}</h2>
+        <h2 class="modal-name" id="service-modal-title-${key}">${name}</h2>
         <button type="button" class="modal-close" data-close aria-label="${this.t.close}" autofocus>✕</button>
       </div>
       <div class="modal-scroll">
