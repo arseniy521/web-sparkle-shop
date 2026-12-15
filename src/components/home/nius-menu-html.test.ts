@@ -24,6 +24,18 @@ describe('niusMenuShadowHtml', () => {
     }
   });
 
+  it('carries the details of every service in a closed dialog', () => {
+    const html = niusMenuShadowHtml('menu', 'cs');
+    expect(html.match(/<dialog class="modal-content" data-modal data-modal-for=/g)).toHaveLength(MENU_SERVICES);
+    expect(html).not.toMatch(/<dialog[^>]* open/);
+    expect(html).toContain('<div class="detail-col-label">Co obsahuje</div>');
+    expect(html).toContain('<div class="ing-row">Fyziologický roztok</div>');
+    expect(html).toContain('<strong>Vhodné pro</strong>');
+    // Unique dialog titles.
+    const titles = html.match(/id="service-modal-title-[\w-]+"/g) ?? [];
+    expect(new Set(titles).size).toBe(MENU_SERVICES);
+  });
+
   it('is in the language of the page', () => {
     expect(niusMenuShadowHtml('menu', 'cs')).toContain('Pooperační převaz');
     expect(niusMenuShadowHtml('menu', 'en')).toContain('Post-Op Wound Dressing');

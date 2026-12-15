@@ -166,7 +166,7 @@ test.describe('without JavaScript', () => {
     for (const service of await services.all()) await expect(service).toBeVisible();
     await expect(services.first()).toContainText('Immunity Lite');
     await expect(services.first()).toContainText(/2\s900/);
-    await expect(page.locator('#menu nius-menu').getByText('Pooperační převaz')).toBeVisible();
+    await expect(services.getByText('Pooperační převaz')).toBeVisible();
 
     // The guide is visible text: name, price, description and composition of every drip.
     const drips = page.locator('#drip-guide [data-drip]');

@@ -104,6 +104,34 @@ test('Quantity change', async ({ page }) => {
   await expect(dialog(page).getByText(cs.onboarding.emptyCart.title)).toBeVisible();
 });
 
+test('Service details dialog of a card', async ({ page }) => {
+  const amplitude = await prepare(page, 'accepted');
+  await page.goto(HOME);
+  // The fifteen dialogs are closed in the HTML: loading the page focuses nothing and scrolls nowhere.
+  expect(await page.evaluate(() => [document.activeElement === document.body, window.scrollY])).toEqual([true, 0]);
+  const details = page.getByRole('dialog', { name: 'Immunity Lite' });
+  await expect(details).toBeHidden();
+
+  await page.getByRole('button', { name: 'Detail: Immunity Lite' }).click();
+  await expect(details).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await expect(details).toContainText('Co obsahuje');
+  await expect(details).toContainText('Vitamín C');
+  await expect
+    .poll(() => events(amplitude, 'cta_clicked').filter((e) => e.cta === 'view_service'))
+    .toEqual([expect.objectContaining({ service_code: LITE.code, source: 'service_catalog' })]);
+
+  await details.getByRole('button', { name: 'Přidat do košíku' }).click();
+  await expect(details).toBeHidden();
+  await expect(counter(page)).toHaveText('1');
+
+  // Another card opens its own dialog, and Escape closes it.
+  await page.getByRole('button', { name: 'Detail: Pure Hydrate' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pure Hydrate' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
 test('The catalog opens the order form with nius:open-cart', async ({ page }) => {
   const amplitude = await prepare(page, 'accepted');
   await page.goto(HOME);
@@ -298,6 +326,11 @@ test.describe('without JavaScript', () => {
     const services = page.locator('nius-menu[section="menu"] .drip-card');
     await expect(services).toHaveCount(15);
     for (const service of await services.all()) await expect(service).toBeVisible();
+    // Each service's details are in the HTML, in a closed dialog.
+    const details = page.locator('nius-menu[section="menu"] [data-modal]');
+    await expect(details).toHaveCount(15);
+    await expect(details.first()).toBeHidden();
+    await expect(details.first().locator('.ing-row').first()).toHaveText('Fyziologický roztok');
 
     const bundles = page.locator('#bundles nius-menu');
     await expect(bundles.getByText('Balíček 5 + 1')).toBeVisible();
