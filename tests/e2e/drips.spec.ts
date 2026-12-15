@@ -14,7 +14,7 @@ const BLOG_EN = pageUrl('blog', 'en');
 const [LITE, HYDRATE] = stubData.services;
 const FAQ_COUNT = 8;
 const GUIDE_DRIPS = 9;
-// The catalog of public/js/nius-menu.js: 12 drips and shots, 3 nursing visits.
+// The catalog of src/components/home/nius-menu-render.js: 12 drips and shots, 3 nursing visits.
 const MENU_SERVICES = 15;
 const PHONE = { width: 390, height: 844 };
 

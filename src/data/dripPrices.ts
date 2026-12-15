@@ -1,5 +1,5 @@
 // The drips of the IV drips landing page: the schema.org offers and the drip guide under the menu.
-// Names, codes and prices (CZK) must match the menu in public/js/nius-menu.js, which shows the
+// Names, codes and prices (CZK) must match the menu in src/components/home/nius-menu-render.js, which shows the
 // prices of the API; dripPrices.test.ts checks that.
 export interface DripOffer {
   name: string;
