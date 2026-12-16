@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { IV_DRIP_OFFERS } from '@/data/dripPrices.ts';
+import { NIUS_CATEGORIES, renderNiusMenu } from './nius-menu-render.js';
 import { niusMenuShadowHtml } from './nius-menu-html.ts';
 
 // The catalog of nius-menu-render.js: 12 drips and shots, 3 nursing visits.
@@ -14,6 +15,24 @@ describe('niusMenuShadowHtml', () => {
     expect(cards(html)).toBe(MENU_SERVICES);
     // Nothing in the cart at build time: every card offers the quick add.
     expect(html.match(/data-quick-add/g)).toHaveLength(MENU_SERVICES);
+  });
+
+  it('keeps special characters in service names as text and in cart attributes', () => {
+    const drip = NIUS_CATEGORIES.immunity.drips[0];
+    const original = drip.name;
+    const name = 'IV <em>test</em> & "more"';
+    const container = document.createElement('div');
+    try {
+      drip.name = name;
+      container.innerHTML = renderNiusMenu('menu', 'en');
+    } finally {
+      drip.name = original;
+    }
+    expect(container.querySelector('.drip-name')?.textContent).toBe(name);
+    expect(container.querySelector('.modal-name')?.textContent).toBe(name);
+    expect(container.querySelector('[data-cart-control]')?.getAttribute('data-name')).toBe(name);
+    expect(container.querySelector('[data-quick-add]')?.getAttribute('aria-label')).toContain(name);
+    expect(container.querySelector('.sh-title em')).not.toBeNull();
   });
 
   it('shows every drip price of the landing page', () => {

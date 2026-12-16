@@ -701,6 +701,10 @@ export const NIUS_SUBSCRIPTION = {
 };
 
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 class NiusMenuMarkup {
   constructor(locale) {
     this.locale = locale;
@@ -709,13 +713,8 @@ class NiusMenuMarkup {
     this.cartCodes = [];
   }
 
-  escapeAttr(value) {
-    return String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  }
-
-
   renderCartControl(code, name) {
-    return `<button type="button" class="btn-cart" data-quick-add aria-label="${this.t.quickAdd}: ${this.escapeAttr(name)}">${this.t.quickAdd}</button>`;
+    return `<button type="button" class="btn-cart" data-quick-add aria-label="${escapeHtml(this.t.quickAdd)}: ${escapeHtml(name)}">${escapeHtml(this.t.quickAdd)}</button>`;
   }
 
   // Texts public/js/nius-menu.js needs to redraw the cart controls and the dialog buttons.
@@ -730,7 +729,7 @@ class NiusMenuMarkup {
 
   render(section, accent) {
     const withMenu = section === 'all' || section === 'menu' || section === 'menu-packages';
-    const labels = withMenu ? ` data-labels="${this.escapeAttr(JSON.stringify(this.labels()))}"` : '';
+    const labels = withMenu ? ` data-labels="${escapeHtml(JSON.stringify(this.labels()))}"` : '';
     return `
       ${this.styles(accent)}
       <div class="nius-root"${labels}>
@@ -1223,9 +1222,9 @@ class NiusMenuMarkup {
 
     const tabs = `
       <div class="cat-tabs">
-        <button class="cat-tab active" data-filter="all">${t.allCategories}</button>
+        <button class="cat-tab active" data-filter="all">${escapeHtml(t.allCategories)}</button>
         ${catEntries.map(([catId, cat]) => `
-          <button class="cat-tab" data-filter="${catId}">${(t.categories[catId] || {}).label || cat.label}</button>
+          <button class="cat-tab" data-filter="${catId}">${escapeHtml((t.categories[catId] || {}).label || cat.label)}</button>
         `).join('')}
       </div>
     `;
@@ -1235,8 +1234,8 @@ class NiusMenuMarkup {
       const drips = cat.drips.map((d, i) => this.renderDripCard(d, catId, i)).join('');
       return `
         <div class="cat-block" data-cat="${catId}">
-          <div class="cat-label">${catT.label || cat.label}</div>
-          <div class="cat-desc">${catT.desc || cat.desc}</div>
+          <div class="cat-label">${escapeHtml(catT.label || cat.label)}</div>
+          <div class="cat-desc">${escapeHtml(catT.desc || cat.desc)}</div>
           <div class="drip-list">${drips}</div>
         </div>
       `;
@@ -1246,9 +1245,9 @@ class NiusMenuMarkup {
       <section>
         <div class="section-head">
           <div>
-            <div class="sh-label">${t.servicesAndPricing}</div>
+            <div class="sh-label">${escapeHtml(t.servicesAndPricing)}</div>
             <h2 class="sh-title">${t.menuTitle}</h2>
-            <p class="sh-desc">${t.menuDesc}</p>
+            <p class="sh-desc">${escapeHtml(t.menuDesc)}</p>
           </div>
         </div>
         ${tabs}
@@ -1269,18 +1268,18 @@ class NiusMenuMarkup {
   renderDripCard(d, catId, idx) {
     const dt = (this.t.drips && this.t.drips[d.name]) || {};
     const name = dt.name || d.name;
-    const nameAttribute = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const nameAttribute = escapeHtml(name);
     const tagline = dt.tagline || d.tagline;
     return `
       <article class="drip-card${d.hero ? ' hero-card' : ''}" data-drip="${catId}-${idx}" data-cat-id="${catId}" data-idx="${idx}">
         <div class="drip-main">
           <div class="drip-heading"><div class="drip-left">
             <div class="drip-name-row">
-              <span class="drip-name">${name}</span>
-              <button type="button" class="drip-info" aria-label="${this.t.viewDetails}: ${nameAttribute}" aria-haspopup="dialog"><span aria-hidden="true">i</span></button>
+              <span class="drip-name">${escapeHtml(name)}</span>
+              <button type="button" class="drip-info" aria-label="${escapeHtml(this.t.viewDetails)}: ${nameAttribute}" aria-haspopup="dialog"><span aria-hidden="true">i</span></button>
             </div>
-            <div class="drip-tagline">${tagline}</div>
-            <span class="admin-pill">${d.admin} · ${d.duration}</span>
+            <div class="drip-tagline">${escapeHtml(tagline)}</div>
+            <span class="admin-pill">${escapeHtml(d.admin)} · ${escapeHtml(d.duration)}</span>
           </div>
           </div>
           <div class="drip-meta">
@@ -1297,15 +1296,15 @@ class NiusMenuMarkup {
       const tr = this.t.bundles && this.t.bundles[p.id] ? this.t.bundles[p.id] : p;
       return `
       <div class="pkg-card ${p.featured ? 'featured' : ''}">
-        ${tr.badge ? `<div class="pkg-badge">${tr.badge}</div>` : ''}
-        <div class="pkg-name">${tr.name}</div>
-        <div class="pkg-tagline">${tr.tagline}</div>
-        ${tr.customPrice ? `<div class="pkg-custom-price">${tr.customPrice}</div>` : ''}
+        ${tr.badge ? `<div class="pkg-badge">${escapeHtml(tr.badge)}</div>` : ''}
+        <div class="pkg-name">${escapeHtml(tr.name)}</div>
+        <div class="pkg-tagline">${escapeHtml(tr.tagline)}</div>
+        ${tr.customPrice ? `<div class="pkg-custom-price">${escapeHtml(tr.customPrice)}</div>` : ''}
         <div class="pkg-divider"></div>
         <ul class="pkg-perks">
-          ${tr.perks.map(perk => `<li>${perk}</li>`).join('')}
+          ${tr.perks.map(perk => `<li>${escapeHtml(perk)}</li>`).join('')}
         </ul>
-        <a href="https://wa.me/420773629123" target="_blank" rel="noopener noreferrer" class="pkg-cta" data-package-id="${p.id}">${tr.cta}</a>
+        <a href="https://wa.me/420773629123" target="_blank" rel="noopener noreferrer" class="pkg-cta" data-package-id="${p.id}">${escapeHtml(tr.cta)}</a>
       </div>
     `;
     }).join('');
@@ -1314,9 +1313,9 @@ class NiusMenuMarkup {
       <section>
         <div class="section-head">
           <div>
-            <div class="sh-label">${this.t.bundlesLabel}</div>
+            <div class="sh-label">${escapeHtml(this.t.bundlesLabel)}</div>
             <h2 class="sh-title">${this.t.bundlesTitle}</h2>
-            <p class="sh-desc">${this.t.bundlesDesc}</p>
+            <p class="sh-desc">${escapeHtml(this.t.bundlesDesc)}</p>
           </div>
         </div>
         <div class="packages-grid">${cards}</div>
@@ -1333,8 +1332,8 @@ class NiusMenuMarkup {
       <div class="sub-perk">
         <div class="sub-perk-icon">✓</div>
         <div class="sub-perk-text">
-          <strong>${p.title}</strong>
-          <span>${p.desc}</span>
+          <strong>${escapeHtml(p.title)}</strong>
+          <span>${escapeHtml(p.desc)}</span>
         </div>
       </div>
     `).join('');
@@ -1344,15 +1343,15 @@ class NiusMenuMarkup {
       return `
       <div class="sub-plan ${p.popular ? 'popular' : ''}">
         <div class="sub-plan-top">
-          <div class="sub-plan-name">${tr.name}</div>
-          ${p.popular ? `<span class="sub-plan-badge">${sub.mostPopular || 'Most popular'}</span>` : ''}
+          <div class="sub-plan-name">${escapeHtml(tr.name)}</div>
+          ${p.popular ? `<span class="sub-plan-badge">${escapeHtml(sub.mostPopular || 'Most popular')}</span>` : ''}
         </div>
         <div class="sub-plan-price-row">
           <span class="sub-plan-price">${p.price.toLocaleString('cs-CZ')}</span>
-          <span class="sub-plan-per">${tr.per}</span>
+          <span class="sub-plan-per">${escapeHtml(tr.per)}</span>
         </div>
         <div class="sub-plan-desc">${tr.desc}</div>
-        <a href="https://wa.me/420773629123" target="_blank" rel="noopener noreferrer" class="sub-plan-cta" data-subscription-id="${p.name.toLowerCase()}">${sub.startCta || 'Start'} ${tr.name} →</a>
+        <a href="https://wa.me/420773629123" target="_blank" rel="noopener noreferrer" class="sub-plan-cta" data-subscription-id="${p.name.toLowerCase()}">${escapeHtml(sub.startCta || 'Start')} ${escapeHtml(tr.name)} →</a>
       </div>
     `;
     }).join('');
@@ -1363,9 +1362,9 @@ class NiusMenuMarkup {
         <div class="sub-section">
           <div class="sub-inner">
             <div>
-              <div class="sub-eyebrow">${sub.title || NIUS_SUBSCRIPTION.title}</div>
-              <h2 class="sub-title">${pitch.split('.')[0]}.<br><em>${pitch.split('.').slice(1).join('.').trim()}</em></h2>
-              <p class="sub-desc">${sub.desc || NIUS_SUBSCRIPTION.desc}</p>
+              <div class="sub-eyebrow">${escapeHtml(sub.title || NIUS_SUBSCRIPTION.title)}</div>
+              <h2 class="sub-title">${escapeHtml(pitch.split('.')[0])}.<br><em>${escapeHtml(pitch.split('.').slice(1).join('.').trim())}</em></h2>
+              <p class="sub-desc">${escapeHtml(sub.desc || NIUS_SUBSCRIPTION.desc)}</p>
               <div class="sub-perks">${perks}</div>
             </div>
             <div class="sub-plans">${plans}</div>
@@ -1382,7 +1381,7 @@ class NiusMenuMarkup {
     const tagline = dt.tagline || d.tagline;
     const bestfor = dt.bestfor || d.bestfor;
     const ingT = this.t.ingredients || {};
-    const ingredients = d.ingredients.map(i => `<div class="ing-row">${ingT[i] || i}</div>`).join('');
+    const ingredients = d.ingredients.map(i => `<div class="ing-row">${escapeHtml(ingT[i] || i)}</div>`).join('');
     const shotT = this.t.shots || {};
     const inCart = this.cartCodes.includes(d.code);
     const upsells = upsellIds.map(id => {
@@ -1392,8 +1391,8 @@ class NiusMenuMarkup {
       const shotInCart = this.cartCodes.includes(s.code);
       return `
         <button type="button" class="upsell-chip${shotInCart ? ' is-added' : ''}" aria-pressed="false" data-shot="${s.id}" data-code="${s.code}" data-price="${s.price}"${shotInCart ? ' disabled' : ''}>
-          <span class="plus">${shotInCart ? '✓' : '+'}</span>${shotName}
-          ${shotInCart ? `<span class="status">${this.t.inCart}</span>` : ''}
+          <span class="plus">${shotInCart ? '✓' : '+'}</span>${escapeHtml(shotName)}
+          ${shotInCart ? `<span class="status">${escapeHtml(this.t.inCart)}</span>` : ''}
           <span class="price">+${s.price.toLocaleString('cs-CZ')} CZK</span>
         </button>
       `;
@@ -1401,37 +1400,37 @@ class NiusMenuMarkup {
 
     return `
       <div class="modal-header">
-        <h2 class="modal-name" id="service-modal-title-${key}">${name}</h2>
-        <button type="button" class="modal-close" data-close aria-label="${this.t.close}" autofocus>✕</button>
+        <h2 class="modal-name" id="service-modal-title-${key}">${escapeHtml(name)}</h2>
+        <button type="button" class="modal-close" data-close aria-label="${escapeHtml(this.t.close)}" autofocus>✕</button>
       </div>
       <div class="modal-scroll">
-      <div class="modal-tagline">${tagline}</div>
+      <div class="modal-tagline">${escapeHtml(tagline)}</div>
       <div class="modal-meta">
         <div class="modal-price">${d.price.toLocaleString('cs-CZ')}<small>CZK</small></div>
-        <span class="modal-pill">${d.admin} · ${d.duration}</span>
+        <span class="modal-pill">${escapeHtml(d.admin)} · ${escapeHtml(d.duration)}</span>
       </div>
       <div class="modal-detail-inner">
         <div>
-          <div class="detail-col-label">${this.t.whatsInside}</div>
+          <div class="detail-col-label">${escapeHtml(this.t.whatsInside)}</div>
           <div class="ing-list">${ingredients}</div>
           <div class="bestfor">
-            <strong>${this.t.bestFor}</strong>
-            ${bestfor}
+            <strong>${escapeHtml(this.t.bestFor)}</strong>
+            ${escapeHtml(bestfor)}
           </div>
         </div>
         ${upsells ? `
           <details class="upsell-box">
-            <summary class="upsell-head">${this.t.addBooster}<small>${this.t.optional}</small></summary>
+            <summary class="upsell-head">${escapeHtml(this.t.addBooster)}<small>${escapeHtml(this.t.optional)}</small></summary>
             <div class="upsell-chips">${upsells}</div>
-            <div class="upsell-foot">${this.t.boosterFoot}</div>
+            <div class="upsell-foot">${escapeHtml(this.t.boosterFoot)}</div>
           </details>` : ''}
-          <div class="drip-cta-info">${this.t.ctaInfo}</div>
+          <div class="drip-cta-info">${escapeHtml(this.t.ctaInfo)}</div>
       </div>
       </div>
       <div class="modal-footer">
-        <div class="modal-total" data-total-row${inCart ? ' hidden' : ''}><span>${this.t.total}</span><div class="modal-price" aria-live="polite"><span data-total>${(inCart ? 0 : d.price).toLocaleString('cs-CZ')}</span><small>CZK</small></div></div>
-        <button type="button" class="btn-cart" data-modal-add data-code="${d.code || ''}" data-existing="${inCart ? 'true' : 'false'}">${inCart ? `${this.t.viewCart} →` : this.t.addToCart}</button>
-        ${!inCart ? `<div class="modal-hint">${this.t.cartHint}</div>` : ''}
+        <div class="modal-total" data-total-row${inCart ? ' hidden' : ''}><span>${escapeHtml(this.t.total)}</span><div class="modal-price" aria-live="polite"><span data-total>${(inCart ? 0 : d.price).toLocaleString('cs-CZ')}</span><small>CZK</small></div></div>
+        <button type="button" class="btn-cart" data-modal-add data-code="${d.code || ''}" data-existing="${inCart ? 'true' : 'false'}">${inCart ? `${escapeHtml(this.t.viewCart)} →` : escapeHtml(this.t.addToCart)}</button>
+        ${!inCart ? `<div class="modal-hint">${escapeHtml(this.t.cartHint)}</div>` : ''}
       </div>
     `;
   }
