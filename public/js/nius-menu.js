@@ -14,20 +14,18 @@
 
     constructor() {
       super();
-      // A browser without declarative shadow DOM keeps the template as a child: attach it here.
-      if (!this.shadowRoot) {
-        const template = this.querySelector('template[shadowrootmode]');
-        this.attachShadow({ mode: 'open' });
-        if (template) {
-          this.shadowRoot.append(template.content.cloneNode(true));
-          template.remove();
-        }
-      }
       this.cartCodes = [];
       this.wired = false;
     }
 
     connectedCallback() {
+      if (!this.shadowRoot?.hasChildNodes()) {
+        const template = this.querySelector('template[shadowrootmode]');
+        if (!template) return;
+        const root = this.shadowRoot ?? this.attachShadow({ mode: 'open' });
+        root.append(template.content);
+        template.remove();
+      }
       if (!this.wired) {
         this.wired = true;
         try {
@@ -48,7 +46,7 @@
     }
 
     disconnectedCallback() {
-      this.closeModal();
+      if (this.wired) this.closeModal();
     }
 
     readCartCodes() {
@@ -74,16 +72,16 @@
       const t = this.labels;
       const safeName = escapeAttr(name);
       if (count === 0) {
-        return `<button type="button" class="btn-cart" data-quick-add aria-label="${t.quickAdd}: ${safeName}">${t.quickAdd}</button>`;
+        return `<button type="button" class="btn-cart" data-quick-add aria-label="${escapeAttr(t.quickAdd)}: ${safeName}">${escapeAttr(t.quickAdd)}</button>`;
       }
       const leftAction = count === 1 ? 'remove' : 'decrease';
       const leftLabel = count === 1 ? t.removeFromCart : t.decreaseQuantity;
       const leftIcon = count === 1 ? TRASH_ICON : '<span aria-hidden="true">−</span>';
       return `
-        <div class="cart-stepper" aria-label="${t.inCart}: ${safeName}">
-          <button type="button" data-quantity-action="${leftAction}" aria-label="${leftLabel}: ${safeName}">${leftIcon}</button>
+        <div class="cart-stepper" aria-label="${escapeAttr(t.inCart)}: ${safeName}">
+          <button type="button" data-quantity-action="${leftAction}" aria-label="${escapeAttr(leftLabel)}: ${safeName}">${leftIcon}</button>
           <span class="cart-count" aria-live="polite">${count}</span>
-          <button type="button" data-quantity-action="increase" aria-label="${t.increaseQuantity}: ${safeName}"><span aria-hidden="true">+</span></button>
+          <button type="button" data-quantity-action="increase" aria-label="${escapeAttr(t.increaseQuantity)}: ${safeName}"><span aria-hidden="true">+</span></button>
         </div>
       `;
     }
